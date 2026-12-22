@@ -1,14 +1,14 @@
 # Customer brief: P15 TTS (Hostvoice)
 
-From `learning/research_notes/project-customer-briefs.md`, written 22 Dec 2026 around the user's pick. Page: https://claude.ai/artifact/QxpTtjo35z6ZncwyL9KsLu
+Written 22 Dec 2026. The customer problem was picked from a research vault of real-world problems; this brief aims the build at it.
 
 **Scope:** Small add-on
 
 **Customer:** Podcast networks expanding into 2-5 languages
 
-**Their pain:** "Going into Spanish means re-recording with a new host and losing the voice our audience follows."
+**The problem, as the customer would put it** (a paraphrase from research notes, not a quote from a real person): "Going into Spanish means re-recording with a new host and losing the voice our audience follows."
 
-**Evidence:** Unsourced (model-written). Vault entry `niches/podcasting-networks/multilingual-podcast-networks/build.md` in `~/Desktop/code/problem-discovery-index/problem-index/`.
+**Evidence:** Unsourced (model-written). Research vault entry `niches/podcasting-networks/multilingual-podcast-networks/build.md`.
 
 ## What changes in the build
 
@@ -29,7 +29,7 @@ Speaker similarity to your voice (cloned against stock), Spanish WER and time to
 
 > The audience follows a voice, so I score speaker similarity across languages, not just naturalness.
 
-## Before saying it in public
+## Limits and guardrails
 
 - Your own voice only, with consent, and never a real host's.
 - The $3,000-5,000 against $200-500 an episode is unsourced.
