@@ -49,6 +49,11 @@ MODELS = {
         "tokenizer.json": "git:7818adb6de9fa3064d3ff81226fdd675be1f6344",
         "vocabulary.txt": "git:c9074644d9d1205686f16d411564729461324b75",
         "model.bin": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"}),
+    "checker": Model("Systran/faster-whisper-base", "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66", "MIT", {
+        "config.json": "git:867cf1a0fece1394e01d55e287ba2f09a577c046",
+        "model.bin": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+        "tokenizer.json": "git:7818adb6de9fa3064d3ff81226fdd675be1f6344",
+        "vocabulary.txt": "git:c9074644d9d1205686f16d411564729461324b75"}),
     "hifigan": Model("microsoft/speecht5_hifigan", "bb6f429406e86a9992357a972c0698b22043307d", "MIT", {
         "config.json": "git:0a7082eeb84ebcfd0ae7cfd9e3ce5939dcbe39c4",
         "pytorch_model.bin": "b171e9bcd8a2b50dc9780040478dfa26783a9ee4be012cf5776914f091d6887b"}),

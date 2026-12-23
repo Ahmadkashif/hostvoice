@@ -20,11 +20,13 @@ from p15_tts import STORE_DIR, VOICE_RATE_HZ
 from p15_tts.asr import Heard, compare, listen, wer
 from p15_tts.audio import load, save
 from p15_tts.clone import Cloner, Settings
+from p15_tts.freeze import require_frozen
 from p15_tts.hosts import HOSTS
 from p15_tts.lines import DEV, TEST, Line
 from p15_tts.normalize_es import normalize
+from p15_tts.retry import MAX_TRIES, best_try
 from p15_tts.similarity import score
-from p15_tts.stock import say as stock_say
+from p15_tts.stock import SPANISH_VOICES, say as stock_say
 
 SETS = {"dev": DEV, "test": TEST}
 SLOW_RATIO = 1.8        # this many times longer than the stock voices is a runaway
@@ -118,10 +120,47 @@ def print_table(host: str, rows: dict) -> None:
             print(f"{voice:12s} {s['lines']:5d} {s['similarity']:10.3f} {s['wer']:6.1f} {s['bad_lines']:14d} {s['seconds']:8.1f}")
 
 
+def closest_stock(rows: dict) -> str:
+    """The stock Spanish voice most like the host. Chosen on the dev lines only, then frozen."""
+    return max(SPANISH_VOICES, key=lambda voice: summary(rows[voice])["similarity"])
+
+
+def print_retry(host: str, lines: list[Line], settings: Settings, max_seconds: float) -> bool:
+    """The first try beside the kept try, with what the extra tries cost. False if time ran out."""
+    begin, speakers, first, kept, notes = time.perf_counter(), {}, [], [], []
+    for line in lines:
+        if time.perf_counter() - begin > max_seconds:
+            return False
+        text = normalize(line.text)
+        clip = best_try(lambda s: speakers.setdefault(s.seed, Speaker("clone", host, s)), text, settings)
+        first.append(judge(line, speakers[settings.seed].clip(text), host, settings))
+        kept.append(judge(line, clip, host, settings))
+        notes.append(clip)
+    print(f"\nretry: Whisper base checks, Whisper small scores, at most {MAX_TRIES} tries")
+    for name, rows in (("first try", first), ("kept try", kept)):
+        s = summary(rows)
+        print(f"  {name:10s} similarity {s['similarity']:.3f}   WER {s['wer']:.1f}%   skip or repeat {s['bad_lines']}")
+    again = [i for i, n in enumerate(notes) if n["tries"] > 1]
+    print(f"  lines tried again: {len(again)} of {len(lines)}   extra work: {sum(n['extra_s'] for n in notes):.0f} s")
+    for i in again:
+        print(f"    {lines[i].key}: {notes[i]['tries']} tries, kept number {notes[i]['kept'] + 1}, similarity "
+              f"{first[i]['similarity'] or 0:.3f} to {kept[i]['similarity'] or 0:.3f}, errors {first[i]['heard']['errors']} to {kept[i]['heard']['errors']}")
+    return True
+
+
 def run_evaluate(args) -> None:
+    if args.set == "test":
+        frozen = require_frozen(settings_from(args))
+        print(f"frozen test {frozen['test_hash']}, stock pick for this host: {frozen['stock_pick'].get(args.host, 'none')}")
+    changed = {k: v for k, v in dataclasses.asdict(settings_from(args)).items() if v != getattr(Settings(), k)}
+    print(f"set: {args.set}   clone settings changed from the defaults: {changed or 'none'}")
     voices = [v for v in args.voices if not (v == "same-voice" and HOSTS[args.host].voice is None)]
     rows, finished = collect(args.host, voices, SETS[args.set], settings_from(args), args.max_seconds)
     print_table(args.host, rows)
+    if finished and args.set == "dev" and set(SPANISH_VOICES) <= set(voices):
+        print(f"closest stock voice on the dev lines: {closest_stock(rows)}")
+    if finished and args.retry:
+        finished = print_retry(args.host, SETS[args.set], settings_from(args), args.max_seconds)
     if not finished:
         print("Not finished: run the same command again to carry on.")
 

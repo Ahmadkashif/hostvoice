@@ -195,3 +195,23 @@ Questions:
 5. Vocoder warm-up, data prep, GPU script, listening page, faults.
 6. Plots, deck, README, NOTICE, full tests, report.
 7. When the owner records: `prep --host owner`, `evaluate --host owner`, rebuild the deck's numbers.
+
+## l. Tuning log (dev lines only, at most 5 rounds)
+
+Ten dev lines for each stand-in. Scale, measured first: held-out English from the same stand-in scores 0.92, and other Kokoro voices average 0.08 (A) and 0.22 (B). For 40 real readers, the same person averages 0.72 and two people average 0.12.
+
+| Round | What changed | Similarity A / B | WER A / B | Skip or repeat A / B |
+|---|---|---|---|---|
+| 0 | nothing: the export's own example, temperature 0.8 | 0.627 / 0.555 | 22.6% / 3.8% | 1 / 0 |
+| 1 | guidance 0.5, as in Resemble's code | 0.608 / 0.531 | 1.9% / 1.9% | 0 / 0 |
+| 2 | reference 15 s, up from 10 s | 0.593 / 0.533 | 0.9% / 1.9% | 0 / 0 |
+
+Round 1 tested the guess that the missing guidance caused the word errors. On these lines it did: the errors nearly vanished, for about 0.02 of similarity. Twenty lines can't settle a difference as small as 0.02.
+
+Round 2 was compared with round 1 against the same host vector (the scorer always leaves out whatever the cloner heard, and round 2 heard more): 0.607 to 0.593 for A and 0.530 to 0.533 for B. No gain, so 10 s stays.
+
+**Tuning stopped after 2 of 5 rounds.** The frozen settings are the export example's, plus guidance at 0.5.
+
+Retry check on the dev lines (not a tuning round; its limits were set before it ran): 3 of 20 lines were tried again, for 209 s of extra work. Two of the three were false alarms, where Whisper base misheard a clip that Whisper small heard perfectly. WER went from 1.9% to 1.9% (A) and 1.9% to 0.9% (B).
+
+Stock pick on the dev lines: `em_santa` for A (0.175), `em_alex` for B (0.136).

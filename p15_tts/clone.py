@@ -7,8 +7,9 @@ Why it exists in a voice agent: this is LLM-style text to speech, with its
 strengths (it copies a voice from seconds) and its faults (it is slow on a
 CPU, and it can skip, repeat or fail to stop).
 
-The loop follows Resemble's code. The export is a community one, and it
-leaves out classifier-free guidance, so this voice may differ from the original.
+The loop follows Resemble's code. The export is a community one, and its
+example leaves out classifier-free guidance. It is put back here: the model
+also runs without the text, and the difference is what the text asked for.
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ import re
 import time
 import unicodedata
 from dataclasses import dataclass, field
-from functools import cached_property
+from functools import cached_property, lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -38,6 +39,7 @@ class Settings:
     ref_seconds: float = 10.0
     exaggeration: float = 0.5
     repetition_penalty: float = 1.2
+    guidance: float = 0.5               # as in the original; it doubles the token work
     temperature: float = 0.8            # 0 always takes the likeliest token
     min_p: float = 0.05
     max_tokens: int = 750               # 30 s
@@ -61,8 +63,9 @@ class Made:
         return len(self.audio) / VOICE_RATE_HZ
 
 
+@lru_cache(maxsize=3)
 def session(name: str):
-    """One of the four graphs, on the CPU."""
+    """One of the four graphs, on the CPU. The encoder is large and used once, so it isn't kept."""
     import onnxruntime
 
     options = onnxruntime.SessionOptions()
@@ -116,7 +119,7 @@ class Voice:
 
     @staticmethod
     def encode(audio: np.ndarray, path: Path) -> None:
-        values = session("speech_encoder").run(None, {"audio_values": audio[None].astype(np.float32)})
+        values = session.__wrapped__("speech_encoder").run(None, {"audio_values": audio[None].astype(np.float32)})
         np.savez(path, **dict(zip(("prompt", "tokens", "speaker", "features"), values)))
 
 
@@ -129,7 +132,7 @@ def clean_text(text: str, raw: bool = False) -> str:
     return text if raw else unicodedata.normalize("NFKD", text.lower())
 
 
-# [S11] choosing the next speech token
+# [S10] choosing the next speech token
 def pick(scores: np.ndarray, used: np.ndarray, settings: Settings, rng: np.random.Generator) -> int:
     scores = scores.astype(np.float64).copy()
     scores[used] = np.where(scores[used] < 0, scores[used] * settings.repetition_penalty, scores[used] / settings.repetition_penalty)
@@ -168,6 +171,28 @@ class Cloner:
         cleaned = clean_text(text, self.settings.raw_text)
         return np.array([self.tokenizer.encode(f"[{self.settings.language_tag}]{cleaned}").ids], dtype=np.int64)
 
+    @cached_property
+    def text_table(self) -> np.ndarray:
+        """The word part of the text embedding, read from the export's own weights."""
+        import onnx
+        from onnx.numpy_helper import to_array
+
+        folder = model_folder("chatterbox") / "onnx"
+        graph = onnx.load(str(folder / "embed_tokens.onnx"), load_external_data=False).graph
+        weights = next(w for w in graph.initializer if w.name == "text_emb.weight")
+        return to_array(weights, base_dir=str(folder))
+
+    # [S11] guidance: the same prompt with its words blanked out
+    def _prompt(self, ids: np.ndarray) -> np.ndarray:
+        """One row, or two when guidance is on. The second keeps the positions and loses the words."""
+        places = np.where(ids >= START, 0, np.arange(ids.shape[1])[None] - 1)
+        row = np.concatenate([self.voice.prompt, self._embed(ids, places)], axis=1)
+        if not self.settings.guidance:
+            return row
+        blank, words = row.copy(), np.flatnonzero(ids[0] < START)
+        blank[0, self.voice.prompt.shape[1] + words] -= self.text_table[ids[0, words]]
+        return np.concatenate([row, blank])
+
     def _embed(self, ids: np.ndarray, positions: np.ndarray) -> np.ndarray:
         return self.embed.run(None, {"input_ids": ids, "position_ids": positions,
                                      "exaggeration": np.array([self.settings.exaggeration], dtype=np.float32)})[0]
@@ -177,24 +202,25 @@ class Cloner:
         """Returns (tokens, whether it chose to stop)."""
         import onnxruntime
 
-        ids = self.text_ids(text)
-        places = np.where(ids >= START, 0, np.arange(ids.shape[1])[None] - 1)
-        step = np.concatenate([self.voice.prompt, self._embed(ids, places)], axis=1)
+        step = self._prompt(self.text_ids(text))
+        rows = len(step)
         wrap = onnxruntime.OrtValue.ortvalue_from_numpy
-        empty = np.zeros((1, HEADS, 0, HEAD_SIZE), dtype=np.float32)
+        empty = np.zeros((rows, HEADS, 0, HEAD_SIZE), dtype=np.float32)
         names = [f"{layer}.{part}" for layer in range(LAYERS) for part in ("key", "value")]
         memory = {f"past_key_values.{n}": wrap(empty) for n in names}
         rng, written, length = np.random.default_rng(self.settings.seed), [START], 0
         for i in range(self.settings.max_tokens):
             length += step.shape[1]
-            feed = {"inputs_embeds": wrap(step), "attention_mask": wrap(np.ones((1, length), dtype=np.int64)), **memory}
+            feed = {"inputs_embeds": wrap(step), "attention_mask": wrap(np.ones((rows, length), dtype=np.int64)), **memory}
             scores, *kept = self.writer.run_with_ort_values(None, feed)
-            token = pick(scores.numpy()[0, -1], np.unique(written), self.settings, rng)
+            last = scores.numpy()[:, -1]
+            guided = last[0] + self.settings.guidance * (last[0] - last[-1])
+            token = pick(guided, np.unique(written), self.settings, rng)
             if token == STOP:
                 return written[1:], True
             written.append(token)
             memory = {f"past_key_values.{n}": value for n, value in zip(names, kept)}
-            step = self._embed(np.array([[token]], dtype=np.int64), np.array([[i + 1]], dtype=np.int64))
+            step = self._embed(np.array([[token]], dtype=np.int64), np.array([[i + 1]], dtype=np.int64)).repeat(rows, axis=0)
         return written[1:], False
 
     # [S12] speech tokens to sound: the reference goes first, so the voice carries on

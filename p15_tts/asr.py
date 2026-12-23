@@ -19,6 +19,7 @@ import numpy as np
 from p15_tts import MODEL_RATE_HZ, VOICE_RATE_HZ, threads
 from p15_tts.normalize_es import normalize
 
+SCORER, CHECKER = "whisper", "checker"      # small scores; base decides on retries. Never the same model.
 RUN = 3                 # words in a row that make a skip or a repeat
 
 
@@ -77,18 +78,18 @@ def wer(results: list[Heard]) -> float:
     return 100 * sum(r.errors for r in results) / sum(r.words for r in results)
 
 
-@lru_cache(maxsize=1)
-def _ears():
+@lru_cache(maxsize=2)
+def _ears(model: str):
     from faster_whisper import WhisperModel
 
     from p15_tts.fetch import model_folder
 
-    return WhisperModel(str(model_folder("whisper")), device="cpu", compute_type="int8", cpu_threads=threads())
+    return WhisperModel(str(model_folder(model)), device="cpu", compute_type="int8", cpu_threads=threads())
 
 
-def listen(audio: np.ndarray, rate_hz: int = VOICE_RATE_HZ) -> str:
+def listen(audio: np.ndarray, rate_hz: int = VOICE_RATE_HZ, model: str = SCORER) -> str:
     import soxr
 
-    segments, _ = _ears().transcribe(soxr.resample(audio, rate_hz, MODEL_RATE_HZ), language="es", beam_size=5,
+    segments, _ = _ears(model).transcribe(soxr.resample(audio, rate_hz, MODEL_RATE_HZ), language="es", beam_size=5,
                                      condition_on_previous_text=False)
     return " ".join(s.text.strip() for s in segments)

@@ -1,0 +1,10 @@
+group                              pieces   mean       middle 90%
+synthetic stand-in A, not the owner
+  same speaker, held-out English        4  0.922   0.884 to 0.948
+  other speakers, English              32  0.076  -0.023 to 0.187
+synthetic stand-in B, not the owner
+  same speaker, held-out English        4  0.922   0.893 to 0.951
+  other speakers, English              32  0.215   0.060 to 0.729
+LibriSpeech dev-clean, 40 real readers, clip against clip (scored, never cloned)
+  real readers, same person           600  0.716   0.532 to 0.853
+  real readers, two people            780  0.121  -0.041 to 0.313

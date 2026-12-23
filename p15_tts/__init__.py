@@ -22,3 +22,4 @@ def threads() -> int:
 # The math libraries read these once, when they load, so this has to run before NumPy is imported.
 for _name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ[_name] = str(threads())
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"      # onnxruntime 1.31 otherwise keeps a device ID and an event queue

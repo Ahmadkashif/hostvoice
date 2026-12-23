@@ -1,0 +1,21 @@
+set: dev   clone settings changed from the defaults: none
+host: synthetic stand-in A, not the owner
+voice        lines similarity  WER % skip or repeat speech s
+clone           10      0.608    1.9              0     27.6
+
+retry: Whisper base checks, Whisper small scores, at most 3 tries
+  first try  similarity 0.608   WER 1.9%   skip or repeat 0
+  kept try   similarity 0.605   WER 1.9%   skip or repeat 0
+  lines tried again: 2 of 10   extra work: 130 s
+    dev01: 2 tries, kept number 2, similarity 0.611 to 0.613, errors 0 to 0
+    dev03: 2 tries, kept number 2, similarity 0.555 to 0.530, errors 0 to 0
+set: dev   clone settings changed from the defaults: none
+host: synthetic stand-in B, not the owner
+voice        lines similarity  WER % skip or repeat speech s
+clone           10      0.531    1.9              0     29.3
+
+retry: Whisper base checks, Whisper small scores, at most 3 tries
+  first try  similarity 0.531   WER 1.9%   skip or repeat 0
+  kept try   similarity 0.533   WER 0.9%   skip or repeat 0
+  lines tried again: 1 of 10   extra work: 79 s
+    dev02: 2 tries, kept number 2, similarity 0.546 to 0.568, errors 1 to 0

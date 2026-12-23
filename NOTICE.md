@@ -10,11 +10,16 @@ The code and docs in this repo are MIT-licensed (see `LICENSE`). Models, dataset
 |---|---|---|
 | Chatterbox Multilingual, by Resemble AI | `onnx-community/chatterbox-multilingual-ONNX`, revision `452d3f434a`. This is a community export to ONNX, not Resemble's own. Its page credits Vladislav Bronzov (VladOS95-cyber) and Xenova | MIT |
 | Whisper small, for faster-whisper | `Systran/faster-whisper-small`, revision `536b066274` | MIT |
+| Whisper base, for faster-whisper (checks clips for the retry, never scores) | `Systran/faster-whisper-base`, revision `ebe41f70d5` | MIT |
 | HiFi-GAN from SpeechT5 | `microsoft/speecht5_hifigan`, revision `bb6f429406` | MIT |
 | Kokoro-82M by hexgrad, ONNX version, with its voices | `onnx-community/Kokoro-82M-v1.0-ONNX` | Apache 2.0 |
 | ECAPA-TDNN 512 speaker model | WeSpeaker | CC BY 4.0 |
 | LibriSpeech dev-clean (Panayotov et al., 2015) | openslr.org/12 | CC BY 4.0. Scored for calibration, never cloned |
 | espeak-ng, loaded through `espeakng-loader` | espeak-ng project | GPL-3.0. An installed dependency, not in this repo |
+
+## Telemetry in onnxruntime
+
+onnxruntime 1.31.1 includes a client for Microsoft's telemetry collector, and keeps a device ID and an event queue in `~/.cache/Microsoft/DeveloperTools/.onnxruntime/`. This build sets `ORT_DISABLE_TELEMETRY=1` in `./vl` and in the package itself. In a test with a fresh cache folder, that setting stopped it writing either file. Runs started before 22:31 on 23 December 2026 did not have it set.
 
 ## Considered and not used
 

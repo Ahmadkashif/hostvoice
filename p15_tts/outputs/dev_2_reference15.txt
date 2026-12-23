@@ -1,0 +1,8 @@
+set: dev   clone settings changed from the defaults: {'ref_seconds': 15.0, 'guidance': 0.5}
+host: synthetic stand-in A, not the owner
+voice        lines similarity  WER % skip or repeat speech s
+clone           10      0.593    0.9              0     27.6
+set: dev   clone settings changed from the defaults: {'ref_seconds': 15.0, 'guidance': 0.5}
+host: synthetic stand-in B, not the owner
+voice        lines similarity  WER % skip or repeat speech s
+clone           10      0.533    1.9              0     29.2
