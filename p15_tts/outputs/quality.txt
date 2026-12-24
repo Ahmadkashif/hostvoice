@@ -1,0 +1,5 @@
+UTMOS version 1, 1 to 5, a guess that was never checked on Spanish
+synthetic stand-in A, not the owner
+  host, English 4.33   clone 3.64   em_santa 2.90
+synthetic stand-in B, not the owner
+  host, English 4.32   clone 3.70   em_alex 3.43

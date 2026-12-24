@@ -1,0 +1,9 @@
+voice: em_santa, 4 threads, the demo paragraph, 5 times each, over ws://127.0.0.1
+cut at     pieces  first audio p50  slowest  silence while playing
+whole           1           4.08 s   4.28 s                 0.00 s
+sentence        4           0.69 s   0.77 s                 0.00 s
+clause          4           0.70 s   0.77 s                 0.00 s
+voice: clone, 4 threads, the demo paragraph, 1 times each, over ws://127.0.0.1
+cut at     pieces  first audio p50  slowest  silence while playing
+sentence        4          14.68 s  14.68 s                54.49 s
+whole           1          57.41 s  57.41 s                 0.00 s

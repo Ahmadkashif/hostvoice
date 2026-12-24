@@ -53,7 +53,7 @@ In `p15_tts/`:
 | `vocoder.py` | The warm-up |
 | `stream_server.py` | WebSocket server and client, time to first audio |
 | `finetune_gpu.py` | LoRA script for a rented GPU |
-| `listen.py` | Listening-test page |
+| `listening.py` | Listening-test page |
 | `plots.py`, `tests/`, `outputs/` | Plots, tests, saved runs |
 
 Also `docs/OWNER_SCRIPT.md` (written now), `NOTICE.md`, `README.md`, the deck and its assets.
@@ -70,7 +70,7 @@ Also `docs/OWNER_SCRIPT.md` (written now), `NOTICE.md`, `README.md`, the deck an
 ./vl -m p15_tts vocoder | listen | break
 ```
 
-Flags: `--host`, `--voice`, `--ref-seconds`, `--exaggeration`, `--repetition-penalty`, `--max-tokens`, `--threads`, `--seed`, `--no-normalize`, `--no-watermark`.
+Flags: `--host`, `--voice`, `--ref-seconds`, `--exaggeration`, `--repetition-penalty`, `--max-tokens`, `--threads`, `--seed`, `--no-normalize`. There is no `--no-watermark`, because there is no watermark: files carry a removable label.
 
 `--host owner` refuses to run unless both files exist and the consent line is heard in the reference.
 

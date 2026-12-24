@@ -1,0 +1,6 @@
+fault: score-with-own-encoder. Score with the cloner's own speaker vector.
+host: synthetic stand-in A, not the owner
+clip                          outside judge  own encoder
+the host, held-out English            0.922        0.972
+clone                                 0.615        0.798
+em_santa                              0.179        0.485

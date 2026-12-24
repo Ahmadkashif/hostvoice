@@ -1,0 +1,10 @@
+fault: no-stop. The model may never choose to stop.
+host: synthetic stand-in A, not the owner
+before  similarity 0.622   WER    3.8%     6.8 s of speech   stopped by itself 3 of 3
+after   similarity 0.584   WER   38.5%    24.0 s of speech   stopped by itself 0 of 3
+  dev00 said:  La lluvia empezó justo cuando cerramos la puerta.
+        heard: La lluvia empezó justo cuando cerramos la puerta.
+  dev01 said:  Mi abuela guardaba las recetas en una caja de zapatos.
+        heard: Mi abuela aguardaba las recetas en una caja de zapatos. Y... E... E... Abuela, abuela... Cuantos en cu...
+  dev02 said:  El mercado abre temprano y huele a café.
+        heard: Hay mercado abre temprano y huele a café.

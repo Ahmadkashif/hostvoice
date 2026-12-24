@@ -1,0 +1,14 @@
+fault: wrong-language-tag. Spanish text, tagged as English.
+host: synthetic stand-in A, not the owner
+before  similarity 0.615   WER    2.4%    11.2 s of speech   stopped by itself 5 of 5
+after   similarity 0.754   WER   63.4%    14.2 s of speech   stopped by itself 5 of 5
+  dev00 said:  La lluvia empezó justo cuando cerramos la puerta.
+        heard: ¡Naluvia ampezao justo conosera moslapuefta!
+  dev01 said:  Mi abuela guardaba las recetas en una caja de zapatos.
+        heard: Me hablo el agarro de las recetas en Anacaja de Zapatos.
+  dev02 said:  El mercado abre temprano y huele a café.
+        heard: Well, Mercado, Aubrey, Temprano, Waihuela Cafe.
+  dev03 said:  Nadie recuerda quién pintó la pared de azul.
+        heard: Nadie recuera a quien pintó la pérdida de Azul.
+  dev04 said:  Vendieron trescientos cuarenta panes en dos horas.
+        heard: vendeón tristentos cuarenta pains en dos horres.

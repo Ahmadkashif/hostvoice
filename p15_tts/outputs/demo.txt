@@ -1,0 +1,13 @@
+host: synthetic stand-in A, not the owner
+The clone is played from saved clips if they exist, because it takes minutes to make.
+standin-a, English: 11.1 s, similarity 0.979
+em_santa, stock Spanish: 12.3 s, similarity 0.206, 0 of 35 words wrong
+clone, Spanish: 11.1 s, similarity 0.727, 1 of 35 words wrong
+
+How alike, from 0 to 1. The real readers are the scale, measured in English.
+  standin-a, English         |.................................................o | 0.98
+  em_santa, stock Spanish    |..........o                                        | 0.21
+  clone, Spanish             |....................................o              | 0.73
+  two real people            |......o                                            | 0.12
+  same real person           |....................................o              | 0.72
+179 s in all

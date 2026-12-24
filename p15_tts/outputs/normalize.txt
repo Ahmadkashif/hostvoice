@@ -1,0 +1,12 @@
+written: La entrada cuesta $4.50.
+spoken:  La entrada cuesta cuatro dólares con cincuenta centavos.
+written: Nos vemos el 14/3 a las 19:15.
+spoken:  Nos vemos el catorce de marzo a las diecinueve y quince.
+written: 231 páginas
+spoken:  doscientas treinta y una páginas
+written: 21 libros
+spoken:  veintiún libros
+written: Es el 3.º programa.
+spoken:  Es el tercer programa.
+written: El Dr. Ruiz vive a 2,5 km.
+spoken:  El doctor Ruiz vive a dos coma cinco kilómetros.
