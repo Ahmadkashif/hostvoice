@@ -60,7 +60,40 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--models", nargs="*", choices=("kokoro", "clone"), default=["kokoro", "clone"])
     p.add_argument("--lines", type=int, default=3)
     p.add_argument("--host", choices=HOSTS, default="standin-a")
+    add_later_commands(commands)
     return parser
+
+
+def add_later_commands(commands) -> None:
+    """Added after the test was scored. None of these change `say` or `evaluate`."""
+    from p15_tts.faults import FAULTS
+
+    p = add(commands, "demo", "demo", "run_demo", "One paragraph three ways: the host, a stock voice and the clone")
+    p.add_argument("--host", choices=HOSTS, default="standin-a")
+    p.add_argument("--fresh", action="store_true", help="make the clone now, not from saved clips (minutes)")
+    p.add_argument("--no-play", action="store_true")
+    p = add(commands, "break", "faults", "run_break", "Cause one fault and see before and after")
+    p.add_argument("--inject", choices=tuple(FAULTS), required=True)
+    p.add_argument("--host", choices=HOSTS, default="standin-a")
+    p.add_argument("--max-seconds", type=float, default=150, help="stop here; run again to carry on")
+    p = add(commands, "vocoder", "vocoder", "run_vocoder", "Spectrogram back to sound: Griffin-Lim against HiFi-GAN")
+    p.add_argument("--clips", type=int, default=20)
+    p.add_argument("--rounds", type=int, default=32, help="Griffin-Lim corrections")
+    p = add(commands, "serve", "stream", "run_serve", "Send speech sentence by sentence over a local WebSocket")
+    p.add_argument("--port", type=int, default=8765)
+    p = add(commands, "stream", "stream", "run_stream", "Time first audio over that WebSocket")
+    p.add_argument("--voice", choices=("clone", "ef_dora", "em_alex", "em_santa"), default="em_santa")
+    p.add_argument("--host", choices=HOSTS, default="standin-a")
+    p.add_argument("--split", nargs="*", choices=("whole", "sentence", "clause"), default=["whole", "sentence", "clause"])
+    p.add_argument("--repeats", type=int, default=5)
+    p.add_argument("--port", type=int, default=8765)
+    p = add(commands, "prep", "prep", "run_prep", "Cut, level and check a recording for training")
+    p.add_argument("--host", choices=HOSTS, default="standin-a")
+    p.add_argument("--max-wrong", type=float, default=0.1, help="drop a clip if more of its words than this don't match the script")
+    p = add(commands, "listen", "listening", "run_listen", "Build the blind listening page, or score its answers")
+    p.add_argument("--host", choices=HOSTS, default="standin-a")
+    p.add_argument("--lines", type=int, default=10)
+    p.add_argument("--answers", help="the answers file the page saved")
 
 
 def main() -> None:
