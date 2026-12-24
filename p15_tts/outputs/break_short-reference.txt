@@ -1,0 +1,14 @@
+fault: short-reference. 2 seconds of the host instead of 10.
+host: synthetic stand-in A, not the owner
+before  similarity 0.615   WER    2.4%    11.2 s of speech   stopped by itself 5 of 5
+after   similarity 0.419   WER    2.4%    12.3 s of speech   stopped by itself 5 of 5
+  dev00 said:  La lluvia empezó justo cuando cerramos la puerta.
+        heard: La lluvia empezó justo cuando cerramos la puerta.
+  dev01 said:  Mi abuela guardaba las recetas en una caja de zapatos.
+        heard: Mi abuela guardaba las recetas en una caja de zapatos.
+  dev02 said:  El mercado abre temprano y huele a café.
+        heard: El mercado le abre temprano y huele a café.
+  dev03 said:  Nadie recuerda quién pintó la pared de azul.
+        heard: Nadie recuerda quién pintó la pared de azul.
+  dev04 said:  Vendieron trescientos cuarenta panes en dos horas.
+        heard: vendieron 340 panes en dos horas.

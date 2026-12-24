@@ -1,0 +1,6 @@
+host: synthetic stand-in A, not the owner
+kept 14 clips, 84.6 s; dropped 0
+  000.wav  7.45 s  This is a synthetic stand-in voice, not the owner. Welcome back to the show. Tod
+  001.wav  5.69 s  at the end of a long street. It opens at five in the morning, when the rest of t
+  002.wav  7.75 s  The owner mixes the dough by hand, and she listens to the radio while she works.
+A useful fine-tune needs 1 to 3 hours. This is the pipeline, shown on what we have.

@@ -1,0 +1,8 @@
+set: dev   clone settings changed from the defaults: none
+host: synthetic stand-in A, not the owner
+voice        lines similarity  WER % skip or repeat speech s
+clone           10      0.627   22.6              1     34.1
+set: dev   clone settings changed from the defaults: none
+host: synthetic stand-in B, not the owner
+voice        lines similarity  WER % skip or repeat speech s
+clone           10      0.555    3.8              0     34.1

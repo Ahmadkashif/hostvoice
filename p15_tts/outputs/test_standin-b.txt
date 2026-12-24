@@ -1,0 +1,17 @@
+frozen test bf318a402402cdf1, stock pick for this host: em_alex
+set: test   clone settings changed from the defaults: none
+host: synthetic stand-in B, not the owner
+voice        lines similarity  WER % skip or repeat speech s
+clone           40      0.573    1.6              0    123.2
+ef_dora         40     -0.028    0.5              0    139.0
+em_alex         40      0.144    0.5              0    142.0
+em_santa        40      0.109    0.5              0    141.6
+same-voice      40      0.801    1.4              0    157.2
+
+retry: Whisper base checks, Whisper small scores, at most 3 tries
+  first try  similarity 0.573   WER 1.6%   skip or repeat 0
+  kept try   similarity 0.568   WER 1.8%   skip or repeat 0
+  lines tried again: 3 of 40   extra work: 299 s
+    test00: 3 tries, kept number 1, similarity 0.549 to 0.549, errors 0 to 0
+    test16: 3 tries, kept number 3, similarity 0.623 to 0.556, errors 0 to 1
+    test23: 3 tries, kept number 3, similarity 0.648 to 0.516, errors 2 to 2

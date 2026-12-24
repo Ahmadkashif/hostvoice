@@ -1,0 +1,5 @@
+20 LibriSpeech readers, one clip each, 1 thread
+made by      predicted quality  log-mel error  work per second
+original                  3.95          0.000                -
+Griffin-Lim               1.44          0.056            0.110
+HiFi-GAN                  3.71          0.087            0.253

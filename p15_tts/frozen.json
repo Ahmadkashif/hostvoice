@@ -1,0 +1,29 @@
+{
+ "settings": {
+  "ref_seconds": 10.0,
+  "exaggeration": 0.5,
+  "repetition_penalty": 1.2,
+  "guidance": 0.5,
+  "temperature": 0.8,
+  "min_p": 0.05,
+  "max_tokens": 750,
+  "seed": 0,
+  "language_tag": "es",
+  "raw_text": false,
+  "ignore_stop": false
+ },
+ "scorer": "Systran/faster-whisper-small@536b066274",
+ "checker": "Systran/faster-whisper-base@ebe41f70d5",
+ "retry": {
+  "max_tries": 3,
+  "max_wrong": 0.15
+ },
+ "headline": "first try",
+ "test_lines": 40,
+ "test_hash": "bf318a402402cdf1",
+ "dev_hash": "431258b2d9a8aecc",
+ "stock_pick": {
+  "standin-a": "em_santa",
+  "standin-b": "em_alex"
+ }
+}

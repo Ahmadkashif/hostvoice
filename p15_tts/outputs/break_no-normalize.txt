@@ -1,0 +1,10 @@
+fault: no-normalize. Digits and symbols go straight to the voice.
+host: synthetic stand-in A, not the owner
+before  similarity 0.619   WER    0.0%     9.0 s of speech   stopped by itself 3 of 3
+after   similarity 0.612   WER   51.6%     8.9 s of speech   stopped by itself 3 of 3
+  dev04 said:  Vendieron trescientos cuarenta panes en dos horas.
+        heard: tendieron 340 panes en dos horas.
+  dev05 said:  La entrada cuesta cuatro dólares con cincuenta centavos y el café, dos dólares.
+        heard: La entrada cuesta 4x50 y el café, doler doler, dozo val doler dozo.
+  dev06 said:  Nos vemos el catorce de marzo a las diecinueve y quince.
+        heard: Nos vemos el 14-3 a las 1.000 vecindques.

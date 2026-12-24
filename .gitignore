@@ -17,3 +17,9 @@ checkpoints/
 runs/
 wandb/
 mlruns/
+# Audio, cloned audio above all. It lives in data/ and in the local deck only.
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.opus
