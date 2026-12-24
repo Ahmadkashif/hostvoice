@@ -1,0 +1,19 @@
+standin-a clone-stock sim [0.435 0.469] clone sim [0.601 0.626] lines clone above stock 40
+ WER clone [2.45  9.138] stock [0.    1.535] diff [2.101 8.579]
+   plain {'clone': 6.1, 'em_santa': 0.0, 'same-voice': 1.7} 0.609
+   numbers {'clone': 8.9, 'em_santa': 1.8, 'same-voice': 2.7} 0.617
+   long {'clone': 0.8, 'em_santa': 0.0, 'same-voice': 0.0} 0.63
+   chat {'clone': 6.3, 'em_santa': 0.0, 'same-voice': 1.3} 0.609
+    test01 3 / 8 True | Mi vecino toca la guitarra todas las noches. | y decir no toca la guitarra todas las noches.
+    test02 2 / 9 True | La historia comienza en un pueblo junto al río. | La historia comienza en un pueblo junto a frío.
+    test21 3 / 7 True | Es el tercer programa de la temporada. | es el 30% programa de la temporada.
+    test23 2 / 11 True | El libro tiene doscientas treinta y una páginas y catorce mapas. | El libro tiene 230 y una página y 14 mapas.
+    test33 5 / 6 True | ¡Qué barbaridad! ¿Y qué hiciste entonces? | ¿Qué va a dar y qué es esto entonces?
+standin-b clone-stock sim [0.413 0.445] clone sim [0.559 0.587] lines clone above stock 40
+ WER clone [0.42  3.349] stock [0.    1.519] diff [0.214 2.582]
+   plain {'clone': 3.5, 'em_alex': 0.0, 'same-voice': 0.0} 0.57
+   numbers {'clone': 2.7, 'em_alex': 1.8, 'same-voice': 0.9} 0.566
+   long {'clone': 0.0, 'em_alex': 0.0, 'same-voice': 0.0} 0.592
+   chat {'clone': 0.0, 'em_alex': 0.0, 'same-voice': 6.3} 0.576
+    test13 2 / 6 True | Nuestra invitada escribe novelas de misterio. | Nuestra invitada es Clive Novelas de Misterio.
+    test23 2 / 11 True | El libro tiene doscientas treinta y una páginas y catorce mapas. | El libro tiene 230 y una página y 14 mapas.

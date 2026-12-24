@@ -1,0 +1,27 @@
+frozen test bf318a402402cdf1, stock pick for this host: em_santa
+set: test   clone settings changed from the defaults: none
+host: synthetic stand-in A, not the owner
+voice        lines similarity  WER % skip or repeat speech s
+clone           40      0.614    5.3              0    111.6
+ef_dora         40      0.093    0.5              0    139.0
+em_alex         40      0.147    0.5              0    142.0
+em_santa        40      0.161    0.5              0    141.6
+same-voice      40      0.764    1.4              0    169.2
+
+retry: Whisper base checks, Whisper small scores, at most 3 tries
+  first try  similarity 0.614   WER 5.3%   skip or repeat 0
+  kept try   similarity 0.609   WER 3.0%   skip or repeat 0
+  lines tried again: 13 of 40   extra work: 1177 s
+    test00: 3 tries, kept number 1, similarity 0.569 to 0.569, errors 0 to 0
+    test01: 2 tries, kept number 2, similarity 0.578 to 0.526, errors 3 to 1
+    test02: 2 tries, kept number 2, similarity 0.650 to 0.593, errors 2 to 0
+    test11: 3 tries, kept number 3, similarity 0.548 to 0.490, errors 1 to 1
+    test13: 3 tries, kept number 2, similarity 0.608 to 0.541, errors 0 to 4
+    test14: 2 tries, kept number 2, similarity 0.641 to 0.657, errors 0 to 0
+    test18: 2 tries, kept number 2, similarity 0.633 to 0.650, errors 1 to 0
+    test19: 3 tries, kept number 3, similarity 0.656 to 0.669, errors 1 to 0
+    test20: 2 tries, kept number 2, similarity 0.701 to 0.683, errors 1 to 0
+    test23: 2 tries, kept number 2, similarity 0.557 to 0.596, errors 2 to 0
+    test33: 3 tries, kept number 2, similarity 0.673 to 0.693, errors 5 to 0
+    test36: 3 tries, kept number 1, similarity 0.543 to 0.543, errors 0 to 0
+    test37: 2 tries, kept number 2, similarity 0.623 to 0.587, errors 0 to 0

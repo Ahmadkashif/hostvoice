@@ -1,0 +1,8 @@
+8 logical CPUs that share physical cores with other work. First audio = one whole sentence.
+model    threads  load s  first audio p50 s  work per second  peak GB machine load
+kokoro         4     0.8               0.97             0.36     0.53          3.2
+kokoro         8     0.8               0.79             0.32     0.52          3.6
+clone          4     6.1              18.28             8.14     1.44          6.1
+         writing tokens 1.64, decoding 6.51 seconds per second of speech
+clone          8     5.5              17.30             7.46     1.44          9.4
+         writing tokens 1.49, decoding 5.96 seconds per second of speech
